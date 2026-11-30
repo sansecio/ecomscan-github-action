@@ -15,12 +15,12 @@ runs:
   using: 'composite'
   steps:
   - uses: actions/checkout@v4
-  - run: wget https://ecomscan.com/downloads/linux-amd64/ecomscan
+  - run: wget -O "$RUNNER_TEMP/ecomscan" https://ecomscan.com/downloads/linux-amd64/ecomscan
     shell: bash
-  - run: chmod +x ecomscan
+  - run: chmod +x "$RUNNER_TEMP/ecomscan"
     shell: bash
   - run: |
-      output=$(./ecomscan --key="$ECOMSCAN_KEY" --format=csv "$ECOMSCAN_DIRECTORY")
+      output=$("$RUNNER_TEMP/ecomscan" --key="$ECOMSCAN_KEY" --format=csv "$ECOMSCAN_DIRECTORY")
       if [ -n "$output" ]; then
         exit 1
       fi
